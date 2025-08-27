@@ -1,21 +1,22 @@
 package fr.diginamic.springsecurity.controlleur;
 
+import fr.diginamic.springsecurity.UserApp;
 import fr.diginamic.springsecurity.repositories.UserAppRepository;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import fr.diginamic.springsecurity.service.CustomerUserDetailsService;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/user")
 public class UserAppControlleur {
-    private UserAppRepository userAppRepository;
+    private CustomerUserDetailsService customerUserDetailsService;
 
-    public UserAppControlleur(UserAppRepository userAppRepository) {
-        this.userAppRepository = userAppRepository;
+    public UserAppControlleur(CustomerUserDetailsService customerUserDetailsService) {
+        this.customerUserDetailsService = customerUserDetailsService;
     }
 
-    @GetMapping
-    public String getUser() {
-        return userAppRepository.findAll().toString();
+    @PostMapping(path = "/register")
+    public String registerUser(@ModelAttribute UserApp userApp) {
+        customerUserDetailsService.createUser(userApp.getEmail(), userApp.getPassword());
+        return "User registered successfully";
     }
 }
